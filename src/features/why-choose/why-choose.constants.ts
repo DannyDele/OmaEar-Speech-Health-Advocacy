@@ -9,7 +9,7 @@ export const TRUST_ITEMS: TrustItem[] = [
     icon: "ShieldCheck",
     title: "Led by a Specialist",
     description:
-      "Care is led by a qualified ENT specialist. This is a clinic, not a personal booking page.",
+      "Care is led by a qualified audiologist and speech-language therapist (a hearing handicap professional).",
   },
   {
     icon: "Microscope",

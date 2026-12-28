@@ -1,80 +1,45 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, ChevronDown } from "@/assets/icons";
 
 import { CLINIC, SOCIAL } from "@/constants/site";
 import { COLORS } from "@/constants/colors";
-import { HERO_SLIDES, HERO_STATS } from "../home.constants";
+import { HERO_STATS } from "../home.constants";
+import type { HeroSlide } from "../home.types";
 import EarLogo from "@/components/shared/EarLogo";
+import HeroSlideshowBackground, {
+  HERO_SLIDESHOW_DURATION_MS,
+} from "@/components/shared/HeroSlideshowBackground";
 import BrandTagline from "@/components/shared/BrandTagline";
 import WaveDivider from "@/components/shared/WaveDivider";
 
-const SLIDE_DURATION = 5000;
+type HeroProps = {
+  slides: HeroSlide[];
+};
 
-export default function Hero() {
+export default function Hero({ slides }: HeroProps) {
   const [current, setCurrent] = useState(0);
+  const slideCount = slides.length;
+  const activeSlide = slides[current] ?? slides[0];
 
-  /* Auto-advance on a continuous loop — no pause, no manual controls */
-  const next = useCallback(
-    () => setCurrent((c) => (c + 1) % HERO_SLIDES.length),
-    []
-  );
-
+  /* Keep tagline copy in sync with the background crossfade */
   useEffect(() => {
-    const id = setTimeout(next, SLIDE_DURATION);
-    return () => clearTimeout(id);
-  }, [current, next]);
+    if (slideCount <= 1) return;
+    const id = window.setInterval(() => {
+      setCurrent((c) => (c + 1) % slideCount);
+    }, HERO_SLIDESHOW_DURATION_MS);
+    return () => window.clearInterval(id);
+  }, [slideCount]);
 
   return (
-    <section
-      id="home"
-      className="relative w-full min-h-dvh overflow-hidden"
-    >
-      {/* ── Full-width background image slideshow ── */}
-      <div className="absolute inset-0 z-0">
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={current}
-            initial={{ opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.1, ease: "easeInOut" }}
-            className="absolute inset-0"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={HERO_SLIDES[current].src}
-              alt={HERO_SLIDES[current].alt}
-              className="w-full h-full object-cover object-center"
-              loading="eager"
-              fetchPriority="high"
-            />
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Dark gradient overlay — left is darker for text legibility, right is lighter */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: COLORS.heroOverlay,
-          }}
-        />
-
-        {/* Bottom fade into the services section colour before the wave cut */}
-        <div
-          className="absolute bottom-0 inset-x-0 h-40 pointer-events-none"
-          style={{
-            background: "linear-gradient(to bottom, transparent, var(--color-surface-2))",
-          }}
-        />
-      </div>
+    <section id="home" className="relative w-full min-h-dvh overflow-hidden">
+      <HeroSlideshowBackground slides={slides} activeIndex={current} />
 
       {/* ── Main content — top-aligned on mobile so content sits under the header, centred on desktop ── */}
       <div className="relative z-10 section-container min-h-dvh flex items-start lg:items-center">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center pt-20 pb-14 sm:pt-24 sm:pb-16 lg:py-32 w-full">
-
           {/* ── Left: text ── */}
           <div className="flex flex-col gap-4 sm:gap-6">
             {/* Badge */}
@@ -96,7 +61,7 @@ export default function Hero() {
                   className="w-1.5 h-1.5 rounded-full animate-pulse"
                   style={{ background: "var(--color-accent)" }}
                 />
-                Ear, Speech & Hearing Clinic
+                Ear, Speech & Hearing Consultations
               </span>
             </motion.div>
 
@@ -117,7 +82,7 @@ export default function Hero() {
                 className="font-extrabold leading-[1.1] text-white"
                 style={{ fontSize: "clamp(2.2rem, 5vw, 3.4rem)" }}
               >
-                {CLINIC.name}
+                {CLINIC.hero}
               </h1>
               <BrandTagline size="md" className="font-semibold" />
             </motion.div>
@@ -133,7 +98,7 @@ export default function Hero() {
                 className="max-w-md leading-relaxed"
                 style={{ fontSize: "var(--text-base)", color: COLORS.onDark80 }}
               >
-                {HERO_SLIDES[current].tagline}
+                {activeSlide.tagline}
               </motion.p>
             </AnimatePresence>
 
@@ -173,7 +138,10 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-7 py-3.5 rounded-[var(--radius-md)] font-bold text-white shadow-lg transition-all duration-200 hover:shadow-xl hover:scale-[1.03] active:scale-[0.98]"
-                style={{ background: COLORS.whatsapp, fontSize: "var(--text-sm)" }}
+                style={{
+                  background: COLORS.whatsapp,
+                  fontSize: "var(--text-sm)",
+                }}
               >
                 <MessageCircle size={17} />
                 Talk to the Clinic
@@ -235,7 +203,8 @@ export default function Hero() {
             <div
               className="absolute w-[340px] h-[340px] rounded-full opacity-20"
               style={{
-                background: "radial-gradient(circle, var(--color-accent), transparent 70%)",
+                background:
+                  "radial-gradient(circle, var(--color-accent), transparent 70%)",
                 filter: "blur(40px)",
               }}
             />
@@ -292,12 +261,17 @@ export default function Hero() {
                 fontWeight: 600,
               }}
             >
-              Ear & Speech Clinic
+              {CLINIC.shortName}
             </motion.div>
 
             <motion.div
               animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+              transition={{
+                duration: 3.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 0.5,
+              }}
               className="absolute -bottom-6 -left-8 flex items-center gap-2 px-4 py-2 rounded-[var(--radius-md)]"
               style={{
                 background: COLORS.accentSolid,
@@ -313,7 +287,6 @@ export default function Hero() {
           </motion.div>
         </div>
       </div>
-
 
       {/* ── Scroll indicator ── */}
       <motion.div

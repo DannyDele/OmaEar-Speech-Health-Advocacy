@@ -1,13 +1,15 @@
 /** Central image manifest — swap file paths here to update any image site-wide. */
 
+import profileImage from "@/assets/images/profile_image.jpeg";
+
 export const IMAGES = {
   /* Hero */
   heroDoctorPortrait: "/images/hero-doctor.png",
 
-  /* About */
-  aboutDoctor: "/images/about-doctor.jpg",
+  /* About — founder / consultancy portrait */
+  aboutDoctor: profileImage.src,
 
-  /* Gallery — add/remove entries freely */
+  /* Gallery — add/remove entries freely (or wire new assets in gallery.constants.ts) */
   gallery: [
     { src: "/images/gallery-1.jpg", alt: "Clinic consultation room" },
     { src: "/images/gallery-2.jpg", alt: "Ear examination procedure" },

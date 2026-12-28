@@ -38,11 +38,11 @@ export const SERVICES: Service[] = [
       "Safe earwax removal using microsuction and irrigation, performed under direct visualisation.",
   },
   {
-    id: "ent-consultation",
+    id: "ear-speech-consultation",
     icon: "ClipboardList",
-    title: "ENT Consultation",
+    title: "Ear & Speech Consultation",
     description:
-      "Clinical assessment of ear, nose, and throat conditions with clear diagnosis and next steps.",
+      "Clinical assessment of ear, balance, speech and language conditions (pathologies) with clear diagnosis and next steps.",
   },
   {
     id: "advocacy",

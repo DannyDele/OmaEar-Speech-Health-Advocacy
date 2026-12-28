@@ -1,10 +1,10 @@
+import { CLINIC } from "@/constants/site";
 import type { FAQItem } from "./faq.types";
 
 export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "What services does the clinic offer?",
-    answer:
-      "omaEar & Speech Clinic offers hearing care, speech therapy, ENT consultation, earwax removal, hearing aid sales and fitting, and community health advocacy through our foundation.",
+    answer: `${CLINIC.name} offers hearing care, speech therapy, ENT consultation, earwax removal, hearing aid sales and fitting, and community health advocacy through our foundation.`,
   },
   {
     question: "Do you sell hearing aids?",

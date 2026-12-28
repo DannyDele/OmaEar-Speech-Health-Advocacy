@@ -1,4 +1,5 @@
 import Hero from "../components/hero";
+import { HERO_SLIDES } from "../hero-slides";
 import AboutSection from "@/features/about/pages/about";
 import ServicesSection from "@/features/services/pages/services";
 import GallerySection from "@/features/gallery/pages/gallery";
@@ -13,7 +14,7 @@ import ContactSection from "@/features/contact/pages/contact";
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <Hero slides={HERO_SLIDES} />
       <ServicesSection />
       <WhyChooseSection />
       <AboutSection />

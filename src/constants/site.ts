@@ -1,40 +1,46 @@
 /** Central source of truth for clinic, foundation, and contact details. */
 
 export const CLINIC = {
-  name: "OmaEar & Speech Clinic",
-  shortName: "OmaClinic",
+  name: "OmaEar Consultancy",
+  hero: "OmaEar & Speech Consultancy",
+  shortName: "OmaConsultancy",
   tagline: "Ear & Speech Care",
   summary:
-    "A specialist clinic for ear, speech, and hearing, tinnitus and balance care. We offer hearing aid sales, clinical services, and community advocacy.",
+    "A specialist consultancy for ear, speech, and hearing, tinnitus and balance care. We offer hearing aid sales, clinical services, and community advocacy.",
   focusAreas: ["Hearing Care", "Speech Therapy", "Hearing Aids", "Advocacy"],
   domain: "omaearspeechclinic.com",
 } as const;
 
 /** Founder details — used on the About page, not as the homepage identity. */
 export const FOUNDER = {
-  name: "Dr. Ezekiel Omale",
-  shortTitle: "Dr. Omale",
-  title: "Consultant Ear, Nose & Throat Specialist",
+  name: "Audiologist Omale Ezekiel",
+  shortTitle: "Omale Ezekiel",
+  title: "Audiologist",
   qualifications: ["MBBS", "FWACS (ENT)", "Dip. Audiology"],
   yearsExperience: 3,
-  bio: "Dr. Ezekiel Omale is a consultant ENT specialist and the founder of OmaEar & Speech Clinic. He leads clinical care at the clinic and the community work of OmaEar Speech Health Advocacy.",
+  bio: "Audiologist Omale Ezekiel is a hearing/speech health specialist and the founder of OmaEar Care & Speech Consultancy. He leads clinical care at the consultancy and the community work of OmaEar Speech Health Advocacy.",
 } as const;
 
 export const FOUNDATION = {
-  name: "OmaEar Speech Health Advocacy",
+  name: "OmaEar Care & Speech Health Advocacy",
   shortName: "The Foundation",
   about:
-    "OmaEar Speech Health Advocacy is the community arm of the clinic. We work to improve access to hearing and speech care through outreach, education, and partnerships.",
+    "OmaEar Care & Speech Health Advocacy is the community arm of the consultancy. We work to improve access to hearing and speech care through outreach, education, and partnerships.",
   vision:
-    "A society where every person can hear, speak, and participate fully in family, school, and community life.",
+    "To promote accessible and quality ear, hearing, and speech healthcare through community awareness, early indentification , screening, professional support, advocacy, partnerships, and capacity building, while advancing inclusive services for childrne and adults with hearing, speech, and communication needs.",
   mission:
-    "To advocate for ear, speech, and hearing health through public education, screening programmes, and collaboration with partners who share this cause.",
+    "To contribute to a Nigeria where ear, hearing, and speech health are recognized as essential components of healthcare, with effective policies and programmes supporting prevention, early identification and intervention particularly through newborn and early childhood hearing screening and where individuals with hearing, speech and communication disorders have timely and equitable access to appropriate care and support.",
   objectives: [
-    "Increase awareness of ear, speech, and hearing conditions",
-    "Support screening and outreach programmes in underserved communities",
-    "Train and partner with schools, churches, and health workers",
-    "Make hearing aids and speech support more accessible",
-    "Build lasting partnerships for sustainable community impact",
+    "Raise public awareness about hearing loss, speech and language disorders, ear diseases, and preventive hearing healthcare through community education and advocacy campaigns.",
+    "Promote early identification by organizing hearing screening and speech-language screening programs for newborns, children, adults, and older persons.",
+    "Provide access to quality services, including hearing assessments, speech and language evaluations, hearing aid counselling, rehabilitation, and referral services, especially for underserved communities.",
+    "Advocate for inclusive healthcare and education by promoting the rights of people with hearing and communication disorders and supporting inclusive policies and practices.",
+    "Empower families, teachers, and caregivers through education and training on recognizing communication difficulties, supporting rehabilitation, and encouraging early intervention.",
+    "Build professional capacity by organizing seminars, workshops, and training for healthcare professionals, educators, and community workers in hearing and speech healthcare.",
+    "Promote hearing conservation by educating the public on safe listening practices, prevention of noise-induced hearing loss, appropriate ear care, and avoidance of harmful practices.",
+    "Support research and evidence-based practice in audiology, speech-language therapy, and public health to improve service delivery and advocacy efforts.",
+    "Collaborate with government agencies, hospitals, schools, NGOs, and development partners to expand hearing and speech health services across Nigeria.",
+    "Improve the quality of life of individuals living with hearing, speech, and communication disorders through rehabilitation, assistive technology, counselling, and community supervision.",
   ],
   /** Replace with the real foundation account before launch. */
   bank: {
@@ -46,15 +52,15 @@ export const FOUNDATION = {
 } as const;
 
 export const CONTACT = {
-  phone: "09034564590",
-  whatsapp: "2349034564590",
-  email: "hello@omaearspeechclinic.com",
-  address: "500 Unit House 21, Ganja, Lokoja, Kogi State, Nigeria",
+  phone: "09017966401",
+  whatsapp: "2349017966401",
+  email: "omaearandspeechhealthadvocacy@gmail.com",
+  address: "A&S Plaza, Ali Close, Lokoja, Kogi State, Nigeria",
   mapQuery: "Lokoja+Kogi+State+Nigeria",
 } as const;
 
 export const SOCIAL = {
-  whatsappUrl: `https://wa.me/${CONTACT.whatsapp}?text=Hello%20OmaEar%20%26%20Speech%20Clinic%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.`,
+  whatsappUrl: `https://wa.me/${CONTACT.whatsapp}?text=Hello%20omaEar%20Consultancy%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.`,
   emailUrl: `mailto:${CONTACT.email}`,
   phoneUrl: `tel:${CONTACT.phone}`,
 } as const;

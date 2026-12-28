@@ -9,6 +9,8 @@ import WaveDivider from "@/components/shared/WaveDivider";
 import { RouteNames } from "@/constants/routes";
 import { FOUNDATION, SOCIAL } from "@/constants/site";
 import { COLORS } from "@/constants/colors";
+import HeroSlideshowBackground from "@/components/shared/HeroSlideshowBackground";
+import { FOUNDATION_HERO_SLIDES } from "../foundation-hero-slides";
 import { FOUNDATION_PROGRAMS, PARTNER_PATHS } from "../foundation.constants";
 import CopyAccountNumber from "../components/copy-account-number";
 
@@ -37,8 +39,14 @@ function SectionMark({
 export default function FoundationPage() {
   return (
     <>
-      <section className="relative overflow-hidden" style={{ background: "var(--color-surface)" }}>
-        <SectionMark side="left" />
+      <section
+        id="foundation-hero"
+        className="relative min-h-[min(52vh,520px)] overflow-hidden"
+        style={{ background: "var(--color-primary-dark)" }}
+      >
+        <HeroSlideshowBackground slides={FOUNDATION_HERO_SLIDES} />
+
+        <SectionMark side="left" onDark />
 
         <div className="section-container relative z-10 pt-8 pb-16 md:pt-10 md:pb-20">
           <BackLink href={RouteNames.Home} label="Back to Clinic" className="mb-8" />
@@ -49,12 +57,21 @@ export default function FoundationPage() {
               label="Foundation"
               title={FOUNDATION.name}
               subtitle={FOUNDATION.about}
+              align="left"
               className="mb-0"
             />
           </FadeInSection>
         </div>
 
-        <WaveDivider fill="var(--color-surface-2)" variant="wave" />
+        <style>{`
+          #foundation-hero h1 { color: ${COLORS.textInverse} !important; }
+          #foundation-hero .section-label { color: ${COLORS.accent} !important; }
+          #foundation-hero p { color: ${COLORS.onDark80} !important; }
+        `}</style>
+
+        <div className="relative z-10">
+          <WaveDivider fill="var(--color-surface-2)" variant="wave" />
+        </div>
       </section>
 
       <section className="relative overflow-hidden" style={{ background: "var(--color-surface-2)" }}>

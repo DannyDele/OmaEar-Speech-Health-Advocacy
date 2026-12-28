@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { GraduationCap, HeartHandshake, Stethoscope, Users } from "@/assets/icons";
 
 import BackLink from "@/components/shared/BackLink";
@@ -7,6 +8,7 @@ import FadeInSection from "@/components/shared/FadeInSection";
 import SectionHeader from "@/components/shared/SectionHeader";
 import { COLORS } from "@/constants/colors";
 import { RouteNames } from "@/constants/routes";
+import { IMAGES } from "@/constants/images";
 import { CLINIC, FOUNDER, SOCIAL } from "@/constants/site";
 import { ABOUT_DETAILS, ABOUT_VALUES } from "../about.constants";
 
@@ -114,22 +116,19 @@ export default function AboutDetailsPage() {
           <FadeInSection direction="right" delay={0.08}>
             <div className="sticky top-28 flex flex-col gap-5">
               <div
-                className="overflow-hidden blob-morph"
+                className="relative overflow-hidden blob-morph"
                 style={{
                   minHeight: 420,
-                  background: COLORS.placeholderGradient,
                   boxShadow: "var(--shadow-lg)",
                 }}
               >
-                <div className="h-full min-h-105 flex flex-col items-center justify-center gap-4 p-8">
-                  <EarLogo size={84} badge />
-                  <p
-                    className="text-center max-w-xs"
-                    style={{ fontSize: "var(--text-sm)", color: COLORS.textSecondary }}
-                  >
-                    {ABOUT_DETAILS.portraitNote}
-                  </p>
-                </div>
+                <Image
+                  src={IMAGES.aboutDoctor}
+                  alt={`${FOUNDER.name}, founder of ${CLINIC.name}`}
+                  fill
+                  className="object-cover object-[center_20%]"
+                  sizes="(max-width: 1024px) 90vw, 420px"
+                />
               </div>
 
               <div

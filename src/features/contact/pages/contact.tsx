@@ -7,8 +7,14 @@ import FadeInSection from "@/components/shared/FadeInSection";
 import SectionHeader from "@/components/shared/SectionHeader";
 import { CONTACT_CHANNELS } from "../contact.constants";
 
-const ICON_MAP: Record<string, React.ComponentType<{ size?: number; style?: React.CSSProperties }>> = {
-  MessageCircle, Phone, Mail, MapPin,
+const ICON_MAP: Record<
+  string,
+  React.ComponentType<{ size?: number; style?: React.CSSProperties }>
+> = {
+  MessageCircle,
+  Phone,
+  Mail,
+  MapPin,
 };
 
 type ContactSectionProps = {
@@ -40,7 +46,7 @@ export default function ContactSection({
             as={headingAs}
             label="Get In Touch"
             title={title}
-            subtitle={`Reach ${CLINIC.name} by WhatsApp, phone, email, or visit. WhatsApp is usually the fastest way to enquire.`}
+            subtitle="Reach OmaEar Care & Speech Consultancy by WhatsApp, phone, email, or visit. WhatsApp is usually the fastest way to enquire."
             className="mb-12"
           />
         </FadeInSection>
@@ -58,7 +64,9 @@ export default function ContactSection({
                   rel={channel.external ? "noopener noreferrer" : undefined}
                   className="flex items-start gap-5 p-6 rounded-[var(--radius-lg)] group h-full transition-all duration-300 hover:-translate-y-1"
                   style={{
-                    background: isWhatsApp ? COLORS.whatsappGradient : COLORS.surface2,
+                    background: isWhatsApp
+                      ? COLORS.whatsappGradient
+                      : COLORS.surface2,
                     border: isWhatsApp ? "none" : `1px solid ${COLORS.border}`,
                     boxShadow: "var(--shadow-card)",
                     color: isWhatsApp ? COLORS.textInverse : "inherit",
@@ -81,7 +89,9 @@ export default function ContactSection({
                       className="font-bold"
                       style={{
                         fontSize: "var(--text-base)",
-                        color: isWhatsApp ? COLORS.textInverse : COLORS.textPrimary,
+                        color: isWhatsApp
+                          ? COLORS.textInverse
+                          : COLORS.textPrimary,
                       }}
                     >
                       {channel.label}
@@ -90,7 +100,9 @@ export default function ContactSection({
                       className="leading-snug break-all"
                       style={{
                         fontSize: "var(--text-sm)",
-                        color: isWhatsApp ? COLORS.onDark80 : COLORS.textSecondary,
+                        color: isWhatsApp
+                          ? COLORS.onDark80
+                          : COLORS.textSecondary,
                       }}
                     >
                       {channel.value}
@@ -116,7 +128,8 @@ export default function ContactSection({
           <div
             className="mt-14 p-8 md:p-12 rounded-[var(--radius-xl)] text-center relative overflow-hidden"
             style={{
-              background: "linear-gradient(135deg, var(--color-primary-dark), var(--color-primary-light))",
+              background:
+                "linear-gradient(135deg, var(--color-primary-dark), var(--color-primary-light))",
               color: "white",
             }}
           >
@@ -136,7 +149,8 @@ export default function ContactSection({
               className="mb-6 relative z-10"
               style={{ fontSize: "var(--text-base)", color: COLORS.onDark75 }}
             >
-              Contact {CLINIC.name} today to ask about services, hearing aids, or an appointment.
+              Contact {CLINIC.name} today to ask about services, hearing aids,
+              or an appointment.
             </p>
             <a
               href={SOCIAL.whatsappUrl}
@@ -144,7 +158,10 @@ export default function ContactSection({
               rel="noopener noreferrer"
               /* import SOCIAL directly to avoid TS issue */
               className="relative z-10 inline-flex items-center gap-2 px-8 py-4 rounded-[var(--radius-md)] font-bold text-white shadow-xl transition-all hover:shadow-2xl hover:scale-[1.03] active:scale-[0.98]"
-              style={{ background: COLORS.whatsapp, fontSize: "var(--text-base)" }}
+              style={{
+                background: COLORS.whatsapp,
+                fontSize: "var(--text-base)",
+              }}
             >
               <MessageCircle size={20} />
               Message the Clinic

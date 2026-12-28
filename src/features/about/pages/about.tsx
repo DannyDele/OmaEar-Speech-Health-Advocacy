@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { GraduationCap, Clock, MapPin, Star } from "@/assets/icons";
 
-import { CLINIC, FOUNDER, SOCIAL } from "@/constants/site";
+import { FOUNDER, SOCIAL } from "@/constants/site";
 import { COLORS } from "@/constants/colors";
 import { RouteNames } from "@/constants/routes";
 import { IMAGES } from "@/constants/images";
@@ -60,20 +61,13 @@ export default function AboutSection() {
                   boxShadow: "var(--shadow-lg)",
                 }}
               >
-                <div
-                  className="absolute inset-0 flex items-center justify-center flex-col gap-3"
-                  style={{ background: COLORS.placeholderGradient }}
-                >
-                  <EarLogo size={72} badge />
-                  <p
-                    className="text-center px-6"
-                    style={{ fontSize: "var(--text-xs)", color: COLORS.textMuted }}
-                  >
-                    {ABOUT_SECTION.photoHint}
-                    <br />
-                    <code className="bg-white/60 px-1 rounded">{IMAGES.aboutDoctor}</code>
-                  </p>
-                </div>
+                <Image
+                  src={IMAGES.aboutDoctor}
+                  alt={`${FOUNDER.name}, founder of the consultancy`}
+                  fill
+                  className="object-cover object-[center_20%]"
+                  sizes="(max-width: 1024px) 90vw, 400px"
+                />
               </div>
 
               <div
@@ -122,7 +116,7 @@ export default function AboutSection() {
               className="mb-4 leading-loose"
               style={{ fontSize: "var(--text-base)", color: COLORS.textSecondary }}
             >
-              {CLINIC.summary} {ABOUT_SECTION.body}
+              {ABOUT_SECTION.intro}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">

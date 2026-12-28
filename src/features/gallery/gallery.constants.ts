@@ -2,8 +2,8 @@ import type { GalleryCategory, GalleryItem } from "./gallery.types";
 
 /**
  * Full gallery archive. Append new photos here — the detail page shows
- * them in pages of 12, so 50 images stay light on first load.
- * Reuse placeholder paths until real files are dropped into /public/images/.
+ * them in pages of 12. Add real images under `public/images/` or import
+ * from `src/assets/gallery/` when your new pictures are ready.
  */
 export const GALLERY_PHOTOS: GalleryItem[] = [
   { id: "clinic-room", src: "/images/gallery-1.jpg", alt: "Clinic consultation room", category: "clinic" },

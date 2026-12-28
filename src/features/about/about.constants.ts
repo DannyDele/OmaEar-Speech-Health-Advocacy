@@ -1,4 +1,4 @@
-import { CONTACT, FOUNDER } from "@/constants/site";
+import { CLINIC, CONTACT, FOUNDER } from "@/constants/site";
 import type { AboutHighlight, AboutValue } from "./about.types";
 
 export const ABOUT_HIGHLIGHTS: AboutHighlight[] = [
@@ -12,34 +12,35 @@ export const ABOUT_HIGHLIGHTS: AboutHighlight[] = [
   {
     icon: "GraduationCap",
     label: "Leadership",
-    value: "ENT specialist at the helm",
+    value: "Hearing and speech health specialist at the helm",
   },
 ];
 
 export const ABOUT_SECTION = {
-  label: "About the Clinic",
+  label: "About the Consultancy",
   title: "Ear, speech, and hearing care in one place",
-  body: "Patients come for assessments, speech support, hearing aid fitting, and specialist ENT care. This is a clinic page, not a personal booking page.",
+  /** Homepage About paragraph — single block so it is not stitched to CLINIC.summary (avoids duplicate / mixed clinic wording). */
+  intro:
+    "A specialist consultancy for ear, speech, and hearing, tinnitus and balance care. We offer hearing aid sales, clinical services, and community advocacy. Patients come for assessments, speech support, hearing aid fitting, and specialist ear care.",
   yearsBadgeLabel: "Years of Expert Care",
-  photoHint: "Drop clinic photo at",
+  photoHint: "Drop consultancy photo at",
   readMore: "Read More",
-  talkCta: "Talk to the Clinic",
+  talkCta: "Talk to the Specialist",
 } as const;
 
 export const ABOUT_DETAILS = {
-  label: "About the Clinic",
+  label: "About the Consultancy",
   subtitle:
-    "A specialist clinic for hearing care, speech therapy, hearing aid sales, and community advocacy, led by an ENT specialist.",
-  offersTitle: "What the clinic offers",
+    "A specialist consultancy for hearing care, speech therapy, hearing aid sales, and community advocacy, led by a hearing/speech specialist.",
+  offersTitle: "What the consultancy offers",
   offersBody:
-    "Care is organised around services first: hearing assessments, speech support, hearing aid sales and fitting, and ENT consultation.",
+    "Care is organised around services first: hearing assessments, speech support, hearing aid sales and fitting, consultation and advocacy.",
   advocacyBody:
-    "Advocacy is part of that offering. omaEar Speech Health Advocacy is the clinic's foundation arm. That page covers vision, programmes, partnerships, and support. It is not the face of the homepage.",
+    "OmaEar Speech Health Advocacy is the consultancy's foundation arm. That page covers vision, programmes, partnerships, and support.",
   portraitNote:
-    "This page can later hold a formal portrait, credentials, awards, clinic history, or a short note on how the clinic cares for patients.",
-  visitTitle: "Ready to visit the clinic?",
-  visitBody:
-    "The fastest way to reach omaEar & Speech Clinic is WhatsApp or a direct call.",
+    "This page can later hold a formal portrait, credentials, awards, consultancy history, or a short note on how we care for patients.",
+  visitTitle: "Ready to visit the consultancy?",
+  visitBody: `The fastest way to reach ${CLINIC.name} is WhatsApp or a direct call.`,
   whatsappCta: "Chat on WhatsApp",
   homeCta: "Back Home",
 } as const;
