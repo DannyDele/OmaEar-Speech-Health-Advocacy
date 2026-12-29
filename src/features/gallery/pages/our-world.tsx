@@ -141,7 +141,7 @@ export default function OurWorldPage() {
           as="h1"
           label="Gallery"
           title="A closer look at the clinic"
-          subtitle="Rooms, care, and programme days. Tap a photo to view it larger."
+          subtitle="Clinic, care, and NGO programme days. Tap a photo to view it larger."
           className="mb-8"
         />
 

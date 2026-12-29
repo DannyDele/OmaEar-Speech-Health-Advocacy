@@ -14,7 +14,9 @@ import { GALLERY_PREVIEW } from "../gallery.constants";
 import { COLORS } from "@/constants/colors";
 
 export default function GallerySection() {
-  const [lightbox, setLightbox] = useState<null | { src: string; alt: string }>(null);
+  const [lightbox, setLightbox] = useState<null | { src: string; alt: string }>(
+    null,
+  );
 
   return (
     <section
@@ -48,7 +50,7 @@ export default function GallerySection() {
 
             return (
               <FadeInSection
-                key={item.src}
+                key={item.id}
                 delay={i * 0.07}
                 className={i === 0 ? "row-span-2 md:row-span-2" : ""}
               >

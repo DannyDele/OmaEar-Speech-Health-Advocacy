@@ -9,15 +9,8 @@ export const IMAGES = {
   /* About — founder / consultancy portrait */
   aboutDoctor: profileImage.src,
 
-  /* Gallery — add/remove entries freely (or wire new assets in gallery.constants.ts) */
-  gallery: [
-    { src: "/images/gallery-1.jpg", alt: "Clinic consultation room" },
-    { src: "/images/gallery-2.jpg", alt: "Ear examination procedure" },
-    { src: "/images/gallery-3.jpg", alt: "Audiology equipment" },
-    { src: "/images/gallery-4.jpg", alt: "Patient consultation" },
-    { src: "/images/gallery-5.jpg", alt: "Advanced hearing assessment" },
-    { src: "/images/gallery-6.jpg", alt: "Ear care treatment" },
-  ],
+  /* Gallery photos live in `src/features/gallery/gallery.constants.ts`
+     and are loaded from `src/assets/clinic`, `care`, and `programme`. */
 
   /* Logos / brand */
   logo: "/brand/logo.svg",

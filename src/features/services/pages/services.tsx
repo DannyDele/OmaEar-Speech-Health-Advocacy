@@ -59,9 +59,9 @@ export default function ServicesSection() {
   /* Responsive per-view count */
   useEffect(() => {
     const update = () => {
-      if (window.innerWidth < 640)       setPerView(VISIBLE.mobile);
+      if (window.innerWidth < 640) setPerView(VISIBLE.mobile);
       else if (window.innerWidth < 1024) setPerView(VISIBLE.tablet);
-      else                               setPerView(VISIBLE.desktop);
+      else setPerView(VISIBLE.desktop);
     };
     update();
     window.addEventListener("resize", update);
@@ -82,7 +82,9 @@ export default function ServicesSection() {
   useEffect(() => {
     if (paused) return;
     intervalRef.current = setInterval(next, 4000);
-    return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
   }, [paused, next]);
 
   /**
@@ -140,7 +142,8 @@ export default function ServicesSection() {
 
   const handleTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
     if (touchStartXRef.current === null) return;
-    touchDeltaXRef.current = (event.touches[0]?.clientX ?? 0) - touchStartXRef.current;
+    touchDeltaXRef.current =
+      (event.touches[0]?.clientX ?? 0) - touchStartXRef.current;
   };
 
   const handleTouchEnd = () => {
@@ -238,7 +241,11 @@ export default function ServicesSection() {
                 >
                   <motion.span
                     animate={{ x: [0, -5, 5, 0] }}
-                    transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                    transition={{
+                      duration: 1.2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
                     aria-hidden
                   >
                     ↔
@@ -256,7 +263,9 @@ export default function ServicesSection() {
                   : { duration: 0 }
               }
               className="flex"
-              style={{ width: `${(duplicatedServices.length / trackPerView) * 100}%` }}
+              style={{
+                width: `${(duplicatedServices.length / trackPerView) * 100}%`,
+              }}
             >
               {duplicatedServices.map((service, i) => {
                 const Icon = ICON_MAP[service.icon];
@@ -286,7 +295,8 @@ export default function ServicesSection() {
                       <div
                         className="w-14 h-14 flex items-center justify-center transition-all duration-300 group-hover:scale-110"
                         style={{
-                          background: "linear-gradient(135deg, var(--color-primary), var(--color-primary-light))",
+                          background:
+                            "linear-gradient(135deg, var(--color-primary), var(--color-primary-light))",
                           color: "white",
                           borderRadius: "40% 60% 55% 45% / 50% 40% 60% 50%",
                           boxShadow: "var(--shadow-md)",
@@ -299,13 +309,19 @@ export default function ServicesSection() {
                       <div className="flex flex-col gap-2 relative z-10">
                         <h3
                           className="font-bold transition-colors group-hover:text-primary"
-                          style={{ fontSize: "var(--text-lg)", color: "var(--color-text-primary)" }}
+                          style={{
+                            fontSize: "var(--text-lg)",
+                            color: "var(--color-text-primary)",
+                          }}
                         >
                           {service.title}
                         </h3>
                         <p
                           className="leading-relaxed"
-                          style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)" }}
+                          style={{
+                            fontSize: "var(--text-sm)",
+                            color: "var(--color-text-secondary)",
+                          }}
                         >
                           {service.description}
                         </p>
@@ -315,7 +331,8 @@ export default function ServicesSection() {
                       <div
                         className="mt-auto h-0.5 w-0 rounded-full transition-all duration-500 ease-out group-hover:w-full"
                         style={{
-                          background: "linear-gradient(90deg, var(--color-primary-light), var(--color-accent))",
+                          background:
+                            "linear-gradient(90deg, var(--color-primary-light), var(--color-accent))",
                         }}
                       />
 
@@ -348,9 +365,12 @@ export default function ServicesSection() {
                 }}
                 className="rounded-full transition-all duration-300"
                 style={{
-                  width: i === (index % total) ? 28 : 8,
+                  width: i === index % total ? 28 : 8,
                   height: 8,
-                  background: i === (index % total) ? "var(--color-primary)" : "var(--color-border)",
+                  background:
+                    i === index % total
+                      ? "var(--color-primary)"
+                      : "var(--color-border)",
                 }}
                 aria-label={`Go to service ${i + 1}`}
               />
